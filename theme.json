@@ -1,5 +1,6 @@
 {
   "name": "dreamcat",
+  "vanblogCompatibility": "^2",
   "label": "DreamCat",
   "version": "1.0.0",
   "author": "LychApe / CornWorld",

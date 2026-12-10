@@ -1007,6 +1007,92 @@ html.dark .dc-card--hover:hover {
   content: "######";
 }
 
+/* 平台管线在标题末尾输出的永久链接(rehype-enhance)。常驻但弱化,
+   悬停/聚焦提亮成主题色;标题自身的 hover "#" 手势(上方 ::before)不受影响。 */
+.dc-content-body .heading-permalink {
+  margin-left: 0.45em;
+  color: var(--dc-text-muted);
+  font-weight: 400;
+  font-size: 0.8em;
+  text-decoration: none;
+  opacity: 0.4;
+  transition: opacity 0.16s ease, color 0.16s ease;
+}
+
+.dc-content-body .heading-permalink:hover,
+.dc-content-body .heading-permalink:focus {
+  opacity: 1;
+  color: var(--dc-primary);
+}
+
+/* 平台管线的 :::note/info/tip/warning/danger 容器(remark-container)。
+   色相借 vuepress 系配色的亮暗两组,DreamCat 圆角+左侧条版。 */
+.dc-content-body .custom-container {
+  margin: 1.2em 0;
+  padding: 12px 18px;
+  border: 1px solid var(--cc-border);
+  border-left-width: 5px;
+  border-radius: 0 8px 8px 0;
+  background: var(--cc-bg);
+  color: var(--dc-text);
+}
+
+.dc-content-body .custom-container-title {
+  margin: 0 0 0.4em;
+  color: var(--cc-title);
+  font-weight: 700;
+}
+
+.dc-content-body .custom-container {
+  --cc-title: var(--dc-text);
+  --cc-bg: var(--dc-surface-muted);
+  --cc-border: var(--dc-border);
+}
+
+.dc-content-body .custom-container.info {
+  --cc-title: #1e88b8;
+  --cc-bg: #eef9fd;
+  --cc-border: #4cb3d4;
+}
+
+.dc-content-body .custom-container.tip {
+  --cc-title: #2e8b47;
+  --cc-bg: #e6f6e6;
+  --cc-border: #34a853;
+}
+
+.dc-content-body .custom-container.warning {
+  --cc-title: #b98200;
+  --cc-bg: #fff8e6;
+  --cc-border: #e6a700;
+}
+
+.dc-content-body .custom-container.danger {
+  --cc-title: #d24241;
+  --cc-bg: #ffebec;
+  --cc-border: #e13238;
+}
+
+html.dark .dc-content-body .custom-container.info {
+  --cc-title: #7dd3f0;
+  --cc-bg: #193c47;
+}
+
+html.dark .dc-content-body .custom-container.tip {
+  --cc-title: #7ddc9a;
+  --cc-bg: #143516;
+}
+
+html.dark .dc-content-body .custom-container.warning {
+  --cc-title: #f0c167;
+  --cc-bg: #4d3800;
+}
+
+html.dark .dc-content-body .custom-container.danger {
+  --cc-title: #f28b8b;
+  --cc-bg: #4b1113;
+}
+
 .dc-content-body p {
   margin: 0.9em 0;
 }
@@ -1037,7 +1123,10 @@ html.dark .dc-card--hover:hover {
   margin: 0.4em 0;
 }
 
-.dc-content-body code {
+/* code-inline 是平台管线的行内代码标记(代码块里的 code 不带);下面这条按元素写的
+   旧规则本来就盖住它,显式列一次类名把契约钉住。 */
+.dc-content-body code,
+.dc-content-body code.code-inline {
   padding: 2px 6px;
   border-radius: 5px;
   background: var(--dc-surface-muted);
@@ -1077,7 +1166,9 @@ html.dark .dc-card--hover:hover {
 }
 
 /* 代码块(平台管线 + dc 外壳)。shiki 亮色内联在 pre/span 上;暗色用
-   平台下发的 --shiki-dark 变量翻面(!important 压过内联样式)。 */
+   平台下发的 --shiki-dark 变量翻面(!important 压过内联样式)。
+   行号不出:管线把行号放 .code-line[data-line],不写 ::before 就是
+   Typecho 版的干净样子(行间换行文本保底,代码照常成行)。 */
 .dc-code {
   margin: 1.2em 0;
   border-radius: 9px;
@@ -1103,6 +1194,13 @@ html.dark .dc-card--hover:hover {
 }
 
 .dc-code .code-copy-btn {
+  /* 管线/后处理输出的都是真 <button>:清掉浏览器默认件,让它仍像工具条上的文字 */
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
   cursor: pointer;
   user-select: none;
   transition: color 0.16s ease;

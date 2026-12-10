@@ -29,7 +29,14 @@ export function extractHeadings(html: string): TocItem[] {
 
   while ((match = re.exec(html)) !== null) {
     const tag = match[1] as TocItem["tag"];
-    const text = decodeEntities(match[3].replace(/<[^>]*>/g, "").trim());
+    // 平台管线在标题末尾输出永久链接 <a class="heading-permalink">#</a>,
+    // 提取目录文字前先剥掉,否则目录项会带一个尾随的 "#"。
+    const text = decodeEntities(
+      match[3]
+        .replace(/<a[^>]*class="heading-permalink"[^>]*>[\s\S]*?<\/a>/gi, "")
+        .replace(/<[^>]*>/g, "")
+        .trim(),
+    );
     if (text) items.push({ id: match[2], tag, text, level: levelMap[tag] });
   }
 

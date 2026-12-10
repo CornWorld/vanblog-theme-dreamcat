@@ -10,8 +10,9 @@ const { lightbox = true, clickHearts = false } = Astro.props;
 ---
 
 <script>
-  // 代码复制:平台管线在 .code-header 里输出 .code-copy-btn(文本"复制"),
-  // 委托监听复制最近 pre>code;标题点击改 hash(标题锚点语义)。
+  // 代码复制:dc-code 外壳里的 .code-copy-btn(真 <button>,平台管线同名类),
+  // 委托监听复制最近 pre>code 的 textContent(行号在 data-line 上,不在文本里);
+  // 标题点击改 hash(平台管线给标题打 .markdown-heading + data-id)。
   document.addEventListener("click", (e) => {
     const t = e.target as HTMLElement;
     const btn = t.closest?.(".code-copy-btn");
@@ -28,7 +29,7 @@ const { lightbox = true, clickHearts = false } = Astro.props;
       }).catch(() => {});
       return;
     }
-    const h = t.closest?.(".md-heading");
+    const h = t.closest?.(".markdown-heading");
     if (h) {
       const id = h.getAttribute("data-id");
       if (id) window.location.hash = `#${id}`;

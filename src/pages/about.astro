@@ -6,8 +6,10 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Icon from "../components/Icon.astro";
 import AuthorCard from "../components/AuthorCard.astro";
 import SocialLinks from "../components/SocialLinks.astro";
+import PostEffects from "../components/PostEffects.astro";
 import { renderMarkdown } from "@vanblog/base/lib/markdown/renderer";
 import { sanitizeHtml } from "../lib/sanitizeHtml";
+import { dreamcatDom } from "../lib/mdDom";
 
 const site = await Astro.locals.getSite();
 const content = site?.aboutContent || "";
@@ -15,7 +17,9 @@ let html = "";
 if (content.trim()) {
   try {
     const { code } = await renderMarkdown(content);
-    html = sanitizeHtml(code);
+    // 与文章页同一管线后处理:代码块套 dc-code 外壳(复制按钮可用),
+    // 标题带平台类名(点击改 hash)。PostEffects 只挂复制/标题脚本,不开灯箱。
+    html = dreamcatDom(sanitizeHtml(code));
   } catch {
     html = "";
   }
@@ -73,4 +77,6 @@ if (content.trim()) {
       </div>
     </div>
   </div>
+
+  <PostEffects lightbox={false} />
 </BaseLayout>

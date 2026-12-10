@@ -18,7 +18,9 @@ export function sanitizeHtml(html: string): string {
     .replace(/<link\b[^>]*\/?>/gi, "")
     .replace(/<meta\b[^>]*\/?>/gi, "")
     .replace(/\s+on[a-z][a-z0-9_]*\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, "")
-    .replace(/(\s(?:href|src|xlink:href|action)\s*=\s*)(["'])\s*(?:javascript|vbscript)\s*:[^"'<]*\2/gi, "$1$2#")
+    // 替换串保留收尾引号($2):只写 $1$2# 会把引号留在 # 前面,
+    // <a href="javascript:...">x</a> 变成 <a href=""#>x</a>,属性值吞空、标签畸形。
+    .replace(/(\s(?:href|src|xlink:href|action)\s*=\s*)(["'])\s*(?:javascript|vbscript)\s*:[^"'<]*\2/gi, "$1$2#$2")
     .replace(/(\s(?:href|src)\s*=\s*)(["'])data\s*:\s*text\s*\/\s*html[^"'<]*\2/gi, "$1$2#")
     .replace(/\s+srcdoc\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, "");
 }

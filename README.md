@@ -60,13 +60,20 @@ mdui 的 primary+accent 双维度,16 个强调色落在主题 `--dc-pink`
 
 ## 开发
 
+本仓是规范源;vanblog 主仓 `themes/dreamcat/` 只是被忽略的本地副本,不进主仓
+workspace、也不进根 lockfile。在主仓内同步副本并独立安装:
+
 ```bash
-# 在 vanblog 主仓库内
+# 在 vanblog 主仓根目录(独立仓须同级,或设 DREAMCAT_REPO)
+scripts/dev/sync-dreamcat.sh
 cd themes/dreamcat
-pnpm dev        # http://localhost:4321
-pnpm check      # astro check
-pnpm build      # 产出 dist/(theme.json + dist/ 即可安装)
+pnpm --ignore-workspace run dev    # http://localhost:4321
+pnpm --ignore-workspace run check  # astro check
+pnpm --ignore-workspace run build  # 产出 dist/(theme.json + dist/ 即可安装)
 ```
+
+同步会把副本的 `@vanblog/sdk` 由 `workspace:*` 改为 `link:../../sdk`
+直连主仓 SDK。改主题请改本仓后重跑同步,不要直接改副本。
 
 安装到已运行站点:把 `theme.json + dist/` 放入主题卷 `/var/lib/vanblog/themes/dreamcat`(或 `./vanblog.sh pack theme install <目录>`),Caddy themeWatcher 自动发现,后台切换 `site.activeTheme` 即热切换。
 

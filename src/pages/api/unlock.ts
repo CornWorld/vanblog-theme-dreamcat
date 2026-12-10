@@ -11,7 +11,6 @@ export const prerender = false;
 import type { APIRoute } from "astro";
 import { renderMarkdown } from "@vanblog/base/lib/markdown/renderer";
 import { normalizeMathDelimiters } from "@vanblog/base/lib/markdown/normalizeMathDelimiters";
-import { sanitizeHtml } from "../../lib/sanitizeHtml";
 import { dreamcatDom } from "../../lib/mdDom";
 
 const json = (data: unknown, status: number) =>
@@ -66,5 +65,5 @@ export const POST: APIRoute = async ({ locals, request, cookies }) => {
   }
 
   const { code } = await renderMarkdown(normalizeMathDelimiters(content || ""));
-  return json({ html: dreamcatDom(sanitizeHtml(code)) }, 200);
+  return json({ html: dreamcatDom(code) }, 200);
 };

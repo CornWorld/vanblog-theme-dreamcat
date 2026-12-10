@@ -89,7 +89,7 @@ src/
 ├── layouts/BaseLayout.astro   # 外壳: 抽屉 + 顶栏 + SEO/JSON-LD + palette 注入 + pack/自定义代码注入
 ├── layouts/PackPage.astro     # Pack 页宿主
 ├── components/                # Drawer / PostCard / AuthorCard / SocialLinks / Comments(Artalk) / Toc / PostEffects / Footer / ...
-├── lib/                       # base(路径) / dates / sanitizeHtml / mdDom(代码块DOM对齐) / toc / socials(图标注册表)
+├── lib/                       # base(路径) / dates / mdDom(代码块DOM对齐) / toc / socials(图标注册表);不消毒,作者可信前提(见平台 guide §6.5)
 ├── styles/global.css          # 全部视觉: --dc-* 语义 token 映射 --color-* 原子调色盘
 └── pages/                     # 10 个 public 页面 + api/unlock(密码解锁中继)
 ```

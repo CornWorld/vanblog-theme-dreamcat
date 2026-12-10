@@ -14,7 +14,6 @@ import { isAuthenticated, safe, postMetaString, stripMarkdown } from "@vanblog/s
 import { renderMarkdown } from "@vanblog/base/lib/markdown/renderer";
 import { normalizeMathDelimiters } from "@vanblog/base/lib/markdown/normalizeMathDelimiters";
 import type { Post } from "@vanblog/sdk";
-import { sanitizeHtml } from "../../lib/sanitizeHtml";
 import { dreamcatDom } from "../../lib/mdDom";
 import { extractHeadings, hasHeadings } from "../../lib/toc";
 import { fmtDate } from "../../lib/dates";
@@ -78,7 +77,7 @@ try {
   }
 }
 
-const safeHtml = html !== null ? dreamcatDom(sanitizeHtml(html)) : null;
+const safeHtml = html !== null ? dreamcatDom(html) : null;
 const tocItems = safeHtml ? extractHeadings(safeHtml) : [];
 const hasToc = !!safeHtml && hasHeadings(safeHtml);
 

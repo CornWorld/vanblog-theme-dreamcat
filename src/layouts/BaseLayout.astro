@@ -28,6 +28,7 @@ import Footer from "../components/Footer.astro";
 import Icon from "../components/Icon.astro";
 import ThemePicker from "../components/ThemePicker.astro";
 import { withBase } from "../lib/base";
+import { inlineStyle } from "../lib/inlineStyle";
 import { ACCENT_COLORS } from "../lib/mduiColors.mjs";
 
 interface Props {
@@ -197,7 +198,7 @@ const websiteSchema = {
       <link rel="stylesheet" href={href} data-vanblog-pack-style />
     ))}
     {site?.customHead && <Fragment set:html={site.customHead} />}
-    {site?.customCss && <style is:inline set:html={site.customCss} />}
+    {site?.customCss && <style is:inline set:html={inlineStyle(site.customCss)} />}
     {site?.customScript && <script is:inline set:html={site.customScript} />}
   </head>
 

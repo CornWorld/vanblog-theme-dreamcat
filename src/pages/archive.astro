@@ -4,12 +4,17 @@ export const prerender = false;
 
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Icon from "../components/Icon.astro";
+import { isAuthenticated } from "@vanblog/sdk";
 import { withBase, articlePath } from "../lib/base";
 import { fmtDate } from "../lib/dates";
 import type { Post } from "@vanblog/sdk";
 
 const pb = Astro.locals.pb;
+const site = await Astro.locals.getSite();
 const result = await pb.vanblog.posts.listPublished(1, 500, { sort: "-created" }).catch(() => null);
+if (isAuthenticated(pb) || !result || !site) {
+  Astro.cache.set(false);
+}
 const posts = (result?.items ?? []) as Post[];
 
 const byYear = new Map<number, Post[]>();
@@ -22,7 +27,7 @@ for (const post of posts) {
 const years = [...byYear.keys()].sort((a, b) => b - a);
 ---
 
-<BaseLayout title="归档" path="/archive">
+<BaseLayout title="归档" path="/archive" site={site ?? {}}>
   <div class="dc-container">
     <div class="dc-page-head">
       <h1 class="dc-page-title">

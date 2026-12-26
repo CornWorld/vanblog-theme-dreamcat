@@ -10,7 +10,7 @@ import PostCard from "../components/PostCard.astro";
 import Pagination from "../components/Pagination.astro";
 import SocialLinks from "../components/SocialLinks.astro";
 import Icon from "../components/Icon.astro";
-import { getPage, stripMarkdown, postMetaString } from "@vanblog/sdk";
+import { getPage, isAuthenticated, stripMarkdown, postMetaString } from "@vanblog/sdk";
 import { withBase, articlePath } from "../lib/base";
 import { fmtDate } from "../lib/dates";
 import type { PostExpand } from "@vanblog/sdk";
@@ -22,6 +22,9 @@ const params = Astro.url.searchParams;
 const page = getPage(params);
 // 置顶优先(对齐原版 Typecho 置顶语义)
 const result = await pb.vanblog.posts.listPublished(page, 10, { sort: "-top,-created", expand: "category,tags" }).catch(() => null);
+if (isAuthenticated(pb) || !result || !site) {
+  Astro.cache.set(false);
+}
 const posts = (result?.items ?? []) as PostExpand[];
 const totalPages = result?.totalPages ?? 1;
 
